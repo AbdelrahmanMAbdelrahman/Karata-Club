@@ -5,7 +5,7 @@ namespace KarataClub.Application.Features.BeltRanks.Queries.GetBeltRank;
 
 public sealed class GetBeltRanksHandler
     (IAppDbContext context)
-    : IRequestHandler<GetBeltRanksQuery, Result<PaginatedList<BeltRankFileDto>>>
+    : IRequestHandler<GetBeltRanksQuery, Result<PaginatedList<BeltRankFileDto>>>//cs0535
 {
     public async Task<Result<PaginatedList<BeltRankFileDto>>> Handle(GetBeltRanksQuery request, CancellationToken cancellationToken)
     {

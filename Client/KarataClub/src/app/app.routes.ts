@@ -22,7 +22,6 @@ import { BeltRankPage } from './Features/BeltRank/Pages/BeltRank-page/BeltRank-p
 import { EnrollmentPage } from './Features/Enrollments/Pages/Enrollment-page/Enrollment-page';
 import { EnrollmentListPage } from './Features/Enrollments/Pages/Enrollment-list-page/Enrollment-list-page';
 import { EnrollmentCreatePage } from './Features/Enrollments/Pages/Enrollment-create-page/Enrollment-create-page';
-import { EnrollmentDetailPage } from './Features/Enrollments/Pages/Enrollment-detail-page/Enrollment-detail-page';
 import { BeltTestPage } from './Features/BeltTests/Pages/BeltTest-page/BeltTest-page';
 import { BeltTestDetailPage } from './Features/BeltTests/Pages/BeltTest-detail-page/BeltTest-detail-page';
 import { BeltTestCreatePage } from './Features/BeltTests/Pages/BeltTest-create-page/BeltTest-create-page';
@@ -34,6 +33,8 @@ import { AttendencePage } from './Features/Attendence/Pages/attendence-page/atte
 import { AuthPage } from './Features/Auth/Pages/auth-page/auth-page';
 import { LoginPage } from './Features/Auth/Pages/login-page/login-page';
 import { AuthGuard } from './AuthGuard';
+import { EnrollmentDetailPage } from './Features/Enrollments/Pages/Enrollment-detail-page/enrollment-detail-page';
+
 
 export const routes: Routes = [
     {path:"",component:HomePageComponent,canActivate:[AuthGuard],

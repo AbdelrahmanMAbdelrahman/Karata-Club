@@ -4,19 +4,16 @@ using KarataClub.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace KarataClub.Infrastructure.Data.Migrations
+namespace KarataClub.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261018082723_NullableUploadedFiles")]
-    partial class NullableUploadedFiles
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -84,11 +81,14 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BeltRankId")
+                        .IsUnique();
+
                     b.HasIndex("UploadedFileId")
                         .IsUnique()
                         .HasFilter("[UploadedFileId] IS NOT NULL");
 
-                    b.ToTable("BeltRankFiles");
+                    b.ToTable("BeltRankFiles", (string)null);
                 });
 
             modelBuilder.Entity("KarataClub.Domain.BeltTests.BeltTest", b =>
@@ -126,11 +126,6 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
                     b.Property<Guid>("PaymentId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("PaymentStatus")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0);
 
                     b.Property<DateTimeOffset>("ReservationDate")
                         .HasColumnType("datetimeoffset");
@@ -173,6 +168,9 @@ namespace KarataClub.Infrastructure.Data.Migrations
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTimeOffset>("EndAt")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<decimal>("Fees")
                         .HasColumnType("decimal(18,2)");
 
@@ -184,6 +182,12 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
                     b.Property<int>("NumberOfSessions")
                         .HasColumnType("int");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("StartAt")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<decimal>("TotalHours")
                         .HasColumnType("decimal(18,2)");
@@ -242,6 +246,12 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("EndDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("EnrollmentDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<DateTime>("LastModifiedAt")
                         .HasColumnType("datetime2");
@@ -477,7 +487,7 @@ namespace KarataClub.Infrastructure.Data.Migrations
                     b.ToTable("Instructors");
                 });
 
-            modelBuilder.Entity("KarataClub.Domain.People.Members.Attendencies.Attendance", b =>
+            modelBuilder.Entity("KarataClub.Domain.People.Members.Attendencies.Attendence", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -489,16 +499,10 @@ namespace KarataClub.Infrastructure.Data.Migrations
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<bool>("IsExist")
-                        .HasColumnType("bit");
-
                     b.Property<DateTime>("LastModifiedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("LastModifiedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("MemberId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("SessionId")
@@ -506,11 +510,9 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("MemberId");
-
                     b.HasIndex("SessionId");
 
-                    b.ToTable("Attendencies", (string)null);
+                    b.ToTable("Attendancies");
                 });
 
             modelBuilder.Entity("KarataClub.Domain.People.Members.Member", b =>
@@ -548,6 +550,47 @@ namespace KarataClub.Infrastructure.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Members");
+                });
+
+            modelBuilder.Entity("KarataClub.Domain.People.Members.MemberAttendencies.MemberAttendence", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AttendenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Exist")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("LastModifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttendenceId");
+
+                    b.HasIndex("MemberId");
+
+                    b.HasIndex("SessionId");
+
+                    b.ToTable("MemberAttendencies", (string)null);
                 });
 
             modelBuilder.Entity("KarataClub.Domain.People.Person", b =>
@@ -812,9 +855,17 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("KarataClub.Domain.BeltTests.BeltRanks.BeltRanksFiles.BeltRankFile", b =>
                 {
+                    b.HasOne("KarataClub.Domain.BeltTests.BeltRanks.BeltRank", "BeltRank")
+                        .WithOne("BeltRankFile")
+                        .HasForeignKey("KarataClub.Domain.BeltTests.BeltRanks.BeltRanksFiles.BeltRankFile", "BeltRankId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("KarataClub.Domain.UploadedFiles.UploadedFile", "UploadedFile")
                         .WithOne("BeltRankFile")
                         .HasForeignKey("KarataClub.Domain.BeltTests.BeltRanks.BeltRanksFiles.BeltRankFile", "UploadedFileId");
+
+                    b.Navigation("BeltRank");
 
                     b.Navigation("UploadedFile");
                 });
@@ -931,21 +982,13 @@ namespace KarataClub.Infrastructure.Data.Migrations
                     b.Navigation("Person");
                 });
 
-            modelBuilder.Entity("KarataClub.Domain.People.Members.Attendencies.Attendance", b =>
+            modelBuilder.Entity("KarataClub.Domain.People.Members.Attendencies.Attendence", b =>
                 {
-                    b.HasOne("KarataClub.Domain.People.Members.Member", "Member")
-                        .WithMany("Attendances")
-                        .HasForeignKey("MemberId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("KarataClub.Domain.Courses.Sessions.Session", "Session")
-                        .WithMany("Attendances")
+                        .WithMany()
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Member");
 
                     b.Navigation("Session");
                 });
@@ -965,6 +1008,33 @@ namespace KarataClub.Infrastructure.Data.Migrations
                     b.Navigation("LastBeltRank");
 
                     b.Navigation("Person");
+                });
+
+            modelBuilder.Entity("KarataClub.Domain.People.Members.MemberAttendencies.MemberAttendence", b =>
+                {
+                    b.HasOne("KarataClub.Domain.People.Members.Attendencies.Attendence", "Attendence")
+                        .WithMany()
+                        .HasForeignKey("AttendenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KarataClub.Domain.People.Members.Member", "Member")
+                        .WithMany("MemberAttendencies")
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KarataClub.Domain.Courses.Sessions.Session", "Session")
+                        .WithMany("MemberAttendencies")
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Attendence");
+
+                    b.Navigation("Member");
+
+                    b.Navigation("Session");
                 });
 
             modelBuilder.Entity("KarataClub.Domain.Subscriptions.Subscription", b =>
@@ -1039,6 +1109,8 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("KarataClub.Domain.BeltTests.BeltRanks.BeltRank", b =>
                 {
+                    b.Navigation("BeltRankFile");
+
                     b.Navigation("BeltTests");
                 });
 
@@ -1053,7 +1125,7 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("KarataClub.Domain.Courses.Sessions.Session", b =>
                 {
-                    b.Navigation("Attendances");
+                    b.Navigation("MemberAttendencies");
                 });
 
             modelBuilder.Entity("KarataClub.Domain.Payments.Payment", b =>
@@ -1072,11 +1144,11 @@ namespace KarataClub.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("KarataClub.Domain.People.Members.Member", b =>
                 {
-                    b.Navigation("Attendances");
-
                     b.Navigation("BeltTests");
 
                     b.Navigation("CourseEnrollments");
+
+                    b.Navigation("MemberAttendencies");
 
                     b.Navigation("Subscriptions");
                 });

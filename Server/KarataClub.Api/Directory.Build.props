@@ -1,0 +1,9 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>d61f3b3e-dbea-4931-969a-390c142a6f1a</UserSecretsId>
+  </PropertyGroup>
+  </Project>
