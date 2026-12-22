@@ -9,7 +9,7 @@ import { EnrollmentReq } from "../Models/EnrollmentReq";
 
 @Injectable({providedIn:"root"})
 export class EnrollmentApiService{
-  private url:string="https://localhost:7189/Api/Enrollments";
+  private url:string="http://localhost:5069/Api/Enrollments";
   /**
    *
   */

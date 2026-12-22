@@ -1,0 +1,42 @@
+services:
+  karataclubapi:
+   container_name: karataclub_api 
+   build:
+    context: .
+    dockerfile: "Dockerfile"
+    target: "final"
+   ports:
+    - 5069:80
+   environment:
+    - ASPNETCORE_ENVIRONMENT=Development 
+    - ASPNETCORE_URLS=http://+:80  
+    - ConnectionStrings__ConnectionString=Server=sqlserver,1433;Database=KarataClubDB;User =sa;Password=KarataClub@2026!;TrustServerCertificate=True;MultipleActiveResultSets=True
+    - JwtOptions__Key=KarataClub_Secret_Key_2026_12345678901234567890
+   volumes:
+    - karataclub_images:/app/uploads
+   depends_on:
+    - sqlserver
+   networks:
+    - karataclub_net
+   restart: on-failure 
+  
+  sqlserver:
+   container_name: sqlserver
+   image: mcr.microsoft.com/mssql/server:2022-latest
+   environment:
+    - ACCEPT_EULA=Y
+    - SA_PASSWORD=KarataClub@2026!
+   ports:
+    - "1433:1433" 
+   volumes:
+    - sqlserver_data:/var/opt/mssql 
+   networks:
+    - karataclub_net 
+   restart: always
+
+volumes:
+  sqlserver_data: {}
+  karataclub_images: {}
+networks:
+  karataclub_net:
+   driver: bridge

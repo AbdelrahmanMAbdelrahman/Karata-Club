@@ -13,8 +13,8 @@ namespace KarataClub.Api.Infrastructure
                 HttpContext = httpContext,
                 ProblemDetails=new ProblemDetails()
                 {
-                    Title="Application Error",
-                    Detail=exception.Message,
+                    Title=exception.GetType().Name,//"Application Error",
+                    Detail=exception.ToString(),
                     Type=exception.GetType().Name
 
                 }

@@ -13,7 +13,7 @@ import { BeltTestSearch } from "../../BeltTests/Models/BeltTestSearch";
 
 @Injectable({providedIn:"root"})
 export class MemberApiService{
-  private url:string="https://localhost:7189/Api/Members";
+  private url:string="http://localhost:5069/Api/Members";
   /**
    *
   */

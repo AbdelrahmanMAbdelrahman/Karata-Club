@@ -9,7 +9,7 @@ import { SessionReq } from "../Models/SessionReq";
 
 @Injectable({providedIn:"root"})
 export class SessionApiService{
-  private url:string="https://localhost:7189/Api/Sessions";
+  private url:string="http://localhost:5069/Api/Sessions";
   /**
    *
   */

@@ -9,7 +9,7 @@ import { InstructorReq } from "../Models/InstructorReq";
 
 @Injectable({providedIn:"root"})
 export class InstructorApiService{
-    private url:string="https://localhost:7189/Api/Instructors";
+    private url:string="http://localhost:5069/Api/Instructors";
 /**
  *
  */

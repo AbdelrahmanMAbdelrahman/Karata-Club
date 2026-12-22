@@ -66,6 +66,10 @@ public static class DependencyInjection
             .BindConfiguration(nameof(JwtOptions))
             .ValidateDataAnnotations()
             .ValidateOnStart();
+        services.AddOptions<FileStorageOptions>()
+            .BindConfiguration(FileStorageOptions.FieldName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
         return services;
     }
 

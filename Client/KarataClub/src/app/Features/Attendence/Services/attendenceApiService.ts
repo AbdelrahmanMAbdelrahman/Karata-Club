@@ -11,7 +11,7 @@ import { TakeAttendenceReq } from "../Models/TakeAttendenceReq";
 
 @Injectable({providedIn:"root"})
 export class AttendenceApiService{
-    private url:string="https://localhost:7189/api/Attendencies";
+    private url:string="http://localhost:5069/api/Attendencies";
     /**
  *
  */

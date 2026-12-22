@@ -9,7 +9,7 @@ import { CourseReq } from "../Models/CourseReq";
 
 @Injectable({providedIn:"root"})
 export class CourseApiService{
-  private url:string="https://localhost:7189/Api/Courses";
+  private url:string="http://localhost:5069/Api/Courses";
   /**
    *
   */

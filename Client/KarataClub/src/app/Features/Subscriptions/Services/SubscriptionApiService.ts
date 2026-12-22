@@ -9,7 +9,7 @@ import { SubscriptionReq } from "../Models/SubscriptionReq";
 
 @Injectable({providedIn:"root"})
 export class SubscriptionApiService{
-  private url:string="https://localhost:7189/Api/Subscriptions";
+  private url:string="http://localhost:5069/Api/Subscriptions";
   /**
    *
   */

@@ -32,13 +32,9 @@ namespace KarataClub.Infrastructure.Data
             await userManager.AddToRoleAsync(Admin,nameof(Role.Admin));
         }
 
-        public  async Task InitialzeDbAsync()
+        public async Task InitialzeDbAsync()
         {
-            if(await context.Database.EnsureCreatedAsync())
-            {
-                logger.LogError("Error Creating Database");
-             
-            }
+            await context.Database.MigrateAsync();
         }
     }
 }

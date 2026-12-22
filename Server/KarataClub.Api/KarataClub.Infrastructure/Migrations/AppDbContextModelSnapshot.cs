@@ -274,7 +274,7 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasIndex("PaymentId")
                         .IsUnique();
 
-                    b.ToTable("Enrollments", (string)null);
+                    b.ToTable("CourseEnrollments", (string)null);
                 });
 
             modelBuilder.Entity("KarataClub.Domain.Courses.Sessions.Session", b =>
@@ -858,12 +858,13 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasOne("KarataClub.Domain.BeltTests.BeltRanks.BeltRank", "BeltRank")
                         .WithOne("BeltRankFile")
                         .HasForeignKey("KarataClub.Domain.BeltTests.BeltRanks.BeltRanksFiles.BeltRankFile", "BeltRankId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("KarataClub.Domain.UploadedFiles.UploadedFile", "UploadedFile")
                         .WithOne("BeltRankFile")
-                        .HasForeignKey("KarataClub.Domain.BeltTests.BeltRanks.BeltRanksFiles.BeltRankFile", "UploadedFileId");
+                        .HasForeignKey("KarataClub.Domain.BeltTests.BeltRanks.BeltRanksFiles.BeltRankFile", "UploadedFileId")
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("BeltRank");
 
@@ -893,7 +894,7 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasOne("KarataClub.Domain.Payments.Payment", "Payment")
                         .WithOne("BeltTest")
                         .HasForeignKey("KarataClub.Domain.BeltTests.BeltTest", "PaymentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("BeltRank");
@@ -915,7 +916,8 @@ namespace KarataClub.Infrastructure.Migrations
 
                     b.HasOne("KarataClub.Domain.UploadedFiles.UploadedFile", "UploadedFile")
                         .WithOne("CourseFile")
-                        .HasForeignKey("KarataClub.Domain.Courses.CourseFiles.CourseFile", "UploadedFileId");
+                        .HasForeignKey("KarataClub.Domain.Courses.CourseFiles.CourseFile", "UploadedFileId")
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Course");
 
@@ -939,7 +941,7 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasOne("KarataClub.Domain.Payments.Payment", "Payment")
                         .WithOne("CourseEnrollment")
                         .HasForeignKey("KarataClub.Domain.Courses.Enrollments.CourseEnrollment", "PaymentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Course");
@@ -976,7 +978,7 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasOne("KarataClub.Domain.People.Person", "Person")
                         .WithOne("Instructor")
                         .HasForeignKey("KarataClub.Domain.People.Instructors.Instructor", "PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Person");
@@ -1002,7 +1004,7 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasOne("KarataClub.Domain.People.Person", "Person")
                         .WithOne("Member")
                         .HasForeignKey("KarataClub.Domain.People.Members.Member", "PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("LastBeltRank");
@@ -1048,7 +1050,7 @@ namespace KarataClub.Infrastructure.Migrations
                     b.HasOne("KarataClub.Domain.Payments.Payment", "Payment")
                         .WithOne("Subscription")
                         .HasForeignKey("KarataClub.Domain.Subscriptions.Subscription", "PaymentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Member");

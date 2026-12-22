@@ -7,7 +7,7 @@ import { AuthRes } from "../Models/AuthRes";
 
 @Injectable({providedIn:'root'})
 export class AuthService {
-url:string="https://localhost:7189/api/Identity";
+url:string="http://localhost:5069/api/Identity";
 
 constructor(private http:HttpClient) {}
  

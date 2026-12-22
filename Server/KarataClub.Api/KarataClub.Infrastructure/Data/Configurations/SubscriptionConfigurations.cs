@@ -12,7 +12,7 @@ namespace KarataClub.Infrastructure.Data.Configurations
             builder.Property(s => s.StartDate).IsRequired();
             builder.Property(s => s.EndDate).IsRequired();
             builder.Property(s => s.Fees).IsRequired();
-            builder.HasOne(s => s.Payment).WithOne(p=>p.Subscription);
+            builder.HasOne(s => s.Payment).WithOne(p=>p.Subscription).OnDelete(DeleteBehavior.NoAction); ;
             builder.HasOne(s => s.Member).WithMany(m => m.Subscriptions);
 
         }

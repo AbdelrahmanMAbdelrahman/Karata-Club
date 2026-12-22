@@ -14,7 +14,7 @@ import { GlobalConst } from '../../../Global/Models/GlobalConsts';
   styleUrl: './Course-list-component.css',
 })
 export class CourseListComponent {
-  imageUrl:string="https://localhost:7189/Api/Files";
+  imageUrl:string="http://localhost:5069/Api/Files";
   @Input() Courses?:PaginatedList< CourseFileRes>;
   @Output() OnPaginate=new EventEmitter<CourseSearch>();
   GetNext() {

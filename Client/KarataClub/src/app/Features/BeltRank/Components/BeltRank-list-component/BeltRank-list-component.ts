@@ -14,7 +14,7 @@ import { GlobalConst } from '../../../Global/Models/GlobalConsts';
   styleUrl: './BeltRank-list-component.css',
 })
 export class BeltRankListComponent {
-  imageUrl:string="https://localhost:7189/Api/Files";
+  imageUrl:string="http://localhost:5069/Api/Files";
   @Input() BeltRanks?:PaginatedList< BeltRankFileRes>;
   @Output() OnPaginate=new EventEmitter<BeltRankSearch>();
   GetNext() {
