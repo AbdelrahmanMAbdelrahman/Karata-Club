@@ -30,7 +30,7 @@ public sealed class UploadedFile:AuditEntity
         if (string.IsNullOrWhiteSpace(contentType)) return UploadedFileErrors.InvalidContentType;
         if (string.IsNullOrWhiteSpace(storedFileName)) return UploadedFileErrors.InvalidStoredFileName;
         if (string.IsNullOrWhiteSpace(extension)) return UploadedFileErrors.InvalidExtension;
-        if (size<=0 ||size>10*1024*1024) return UploadedFileErrors.InvalidSize;
+        if (size<=0 ||size>5*1024*1024) return UploadedFileErrors.InvalidSize;
 
         return new UploadedFile(Guid.NewGuid(),fileName,contentType,storedFileName,extension,size);
     }

@@ -19,7 +19,7 @@ public static class EnrollmentFactory
             memberId??Guid.NewGuid(),
             paymentId??Guid.NewGuid(),
             enrollmentDate??fakeTimeProvider.GetUtcNow(),
-            enrollmentDate??fakeTimeProvider.GetUtcNow().AddDays(30));
+            endDate??fakeTimeProvider.GetUtcNow().AddDays(30));
 
     }
 }

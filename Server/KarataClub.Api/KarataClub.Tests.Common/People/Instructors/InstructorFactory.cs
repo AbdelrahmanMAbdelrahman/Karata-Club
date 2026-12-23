@@ -8,4 +8,5 @@ public static class InstructorFactory
     public static Result<Instructor> Create(Guid? personId=null, string qualifications=null) {
         return Instructor.Create(personId??Guid.NewGuid(),qualifications??"Gold medal");
     }
+   
 }

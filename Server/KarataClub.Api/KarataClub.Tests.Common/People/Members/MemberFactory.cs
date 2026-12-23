@@ -9,4 +9,5 @@ public static class MemberFactory
     {
         return Member.Create(personId??Guid.NewGuid(),lastBeltRankId??Guid.NewGuid());
     }
+    
 }

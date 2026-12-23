@@ -22,7 +22,8 @@ public sealed class CourseEnrollment:AuditEntity
     }
     public static Result<CourseEnrollment> Create(Guid courseId, Guid memberId, Guid paymentId,
         DateTimeOffset enrollmentDate,DateTimeOffset endDate) {
-        if (endDate < enrollmentDate) return CourseEnrollmentErrors.InvalidEnrollmentDate;
+        //if (enrollmentDate < DateTimeOffset.UtcNow) return CourseEnrollmentErrors.InvalidEnrollmentDate;
+        if (endDate <= enrollmentDate) return CourseEnrollmentErrors.InvalidEndDate;
         if (courseId == Guid.Empty) return CourseEnrollmentErrors.InvalidCourseId;
         if (memberId == Guid.Empty) return CourseEnrollmentErrors.InvalidMemberId;
         if (paymentId == Guid.Empty) return CourseEnrollmentErrors.InvalidPaymentId;

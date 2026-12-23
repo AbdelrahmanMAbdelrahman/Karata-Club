@@ -14,11 +14,14 @@ public class Instructor : AuditEntity
     }
     public static Result<Instructor> Create(Guid personId, string qualifications) {
         if (personId == Guid.Empty) return InstructorErrors.InvalidInstructorId;
+        if (qualifications.Length == 0) return InstructorErrors.InvalidQualifications;
+
         return new Instructor(Guid.NewGuid(), personId, qualifications);
     }
 
     public Result<Updated> Update(string qualifications)
     {
+        if (qualifications.Length == 0) return InstructorErrors.InvalidQualifications;
         this.Qualifications = qualifications;
         return Result.Updated;
     }

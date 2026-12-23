@@ -26,10 +26,10 @@ public class Subscription:AuditEntity
     {
         if (paymentId == Guid.Empty) return SubscriptionErrors.InvalidPaymentId;
         if (memberId == Guid.Empty) return SubscriptionErrors.InvalidMemberId;
-        if (startDate > endDate) return SubscriptionErrors.InvalidStartDate;
+        if (startDate >= endDate) return SubscriptionErrors.InvalidStartDate;
         //if (startDate < DateTime.UtcNow) return SubscriptionErrors.InvalidStartDate;
         //if (endDate <= DateTime.UtcNow) return SubscriptionErrors.InvalidEndDate;
-        if (fees < 0 || fees > 10000) return SubscriptionErrors.InvalidSubscriptionFees;
+        if (fees <= 0 || fees > 10000) return SubscriptionErrors.InvalidSubscriptionFees;
 
         return new Subscription(Guid.NewGuid(), paymentId, memberId, startDate,
             endDate, fees);

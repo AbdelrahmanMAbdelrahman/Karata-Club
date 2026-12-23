@@ -20,7 +20,8 @@ public sealed class Session: AuditEntity
     public static Result<Session> Create(Guid courseId, int numberOfHours, DateTimeOffset sessionDate)
     {
         if (courseId == Guid.Empty) return SessionErrors.InvalidCourseId;
-        if (numberOfHours <= 0) return SessionErrors.InvalidNumberOfHours;
+        if (numberOfHours <= 0 ||numberOfHours>1000) return SessionErrors.InvalidNumberOfHours;
+        //if(sessionDate< DateTimeOffset.UtcNow) return SessionErrors.InvalidSessionDate;
 
         return new Session(Guid.NewGuid(),courseId,numberOfHours,sessionDate);
     }
