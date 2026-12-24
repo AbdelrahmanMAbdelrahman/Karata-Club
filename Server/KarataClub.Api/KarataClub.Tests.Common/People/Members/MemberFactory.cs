@@ -7,7 +7,7 @@ public static class MemberFactory
 {
     public static Result<Member> Create(Guid? personId=null, Guid? lastBeltRankId = null)
     {
-        return Member.Create(personId??Guid.NewGuid(),lastBeltRankId??Guid.NewGuid());
+        return Member.Create(personId??Guid.NewGuid(),lastBeltRankId);
     }
     
 }
